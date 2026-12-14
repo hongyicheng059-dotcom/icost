@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import Icon from '../icons'
-import { catsOf, money, pad, todayISO, useStore } from '../store'
+import { catsOf, pad, todayISO, useStore } from '../store'
 
 export default function RecordSheet({
   record,
@@ -17,7 +17,7 @@ export default function RecordSheet({
   const [amount, setAmount] = useState(record ? String(record.amount) : '')
   const [note, setNote] = useState(record?.note || '')
 
-  // 让全屏面板贴合系统键盘可视区域（不超过应用外壳高度）
+  // 键盘弹起时收缩面板，避免遮挡输入框与完成按钮
   useEffect(() => {
     const vv = window.visualViewport
     if (!vv) return undefined
@@ -42,18 +42,12 @@ export default function RecordSheet({
   const amountNum = Number(amount || 0)
   const valid = amountNum > 0
 
-  const press = (key) => {
-    if (key === 'del') {
-      setAmount((a) => a.slice(0, -1))
-      return
-    }
-    if (key === '.') {
-      if (!amount.includes('.')) setAmount((a) => (a ? a + '.' : '0.'))
-      return
-    }
-    if (amount.includes('.') && amount.split('.')[1].length >= 2) return
-    if (amount.replace('.', '').length >= 9) return
-    setAmount((a) => (a === '0' ? key : a + key))
+  const onAmount = (e) => {
+    const raw = e.target.value.replace(/[^\d.]/g, '')
+    const [wholeRaw, ...rest] = raw.split('.')
+    const whole = wholeRaw.replace(/^0+(?=\d)/, '').slice(0, 7)
+    const dec = rest.join('').slice(0, 2)
+    setAmount(rest.length ? `${whole}.${dec}` : whole)
   }
 
   const save = () => {
@@ -73,6 +67,9 @@ export default function RecordSheet({
           ? record.categoryId
           : catsOf(type)[0].id,
       accountId: record?.accountId || accounts[0]?.id || '',
+    }
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur()
     }
     if (editing) {
       updateRecord(record.id, payload)
@@ -129,13 +126,20 @@ export default function RecordSheet({
           <div className="amount-block">
             <div className="amount-row">
               <span className="amount-cur">¥</span>
-              <span
-                className={`amount-value ${amount ? '' : 'placeholder'}`}
-                aria-label={`金额 ${amount ? money(amountNum) : '0.00'}`}
-              >
-                {amount ? money(amountNum) : '0.00'}
-              </span>
+              <input
+                type="text"
+                inputMode="decimal"
+                enterKeyHint="done"
+                autoComplete="off"
+                value={amount}
+                onChange={onAmount}
+                onKeyDown={(e) => e.key === 'Enter' && save()}
+                placeholder="0.00"
+                aria-label="金额"
+                style={{ width: `${Math.max(amount.length, 4) + 0.6}ch` }}
+              />
             </div>
+
             <div className="note-row">
               <span className="note-label">备注：</span>
               <input
@@ -146,6 +150,7 @@ export default function RecordSheet({
                 onKeyDown={(e) => e.key === 'Enter' && save()}
                 maxLength={24}
                 enterKeyHint="done"
+                autoComplete="off"
                 aria-label="备注"
                 style={{ width: `${Math.max(note.length, 4)}ch` }}
               />
@@ -154,32 +159,9 @@ export default function RecordSheet({
         </div>
 
         <div className="quick-foot">
-          <div className="keypad">
-            <div className="keys">
-              {['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0'].map(
-                (k) => (
-                  <button
-                    key={k}
-                    className="key"
-                    onClick={() => press(k)}
-                    aria-label={k}
-                  >
-                    {k}
-                  </button>
-                ),
-              )}
-              <button
-                className="key"
-                onClick={() => press('del')}
-                aria-label="退格"
-              >
-                <Icon name="backspace" size={22} />
-              </button>
-            </div>
-            <button className="key-ok" disabled={!valid} onClick={save}>
-              完成
-            </button>
-          </div>
+          <button className="save-btn" disabled={!valid} onClick={save}>
+            完成
+          </button>
         </div>
       </div>
     </div>

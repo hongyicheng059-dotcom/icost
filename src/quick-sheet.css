@@ -169,11 +169,7 @@
 }
 
 .quick-foot {
-  padding: 10px 16px calc(14px + env(safe-area-inset-bottom));
-}
-
-.keypad {
-  padding-bottom: 2px;
+  padding: 0 24px calc(22px + env(safe-area-inset-bottom));
 }
 
 .save-btn {
