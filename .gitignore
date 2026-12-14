@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+*.local
+.vscode
+.screenshots
+.trae-html-share-packages
+npm-debug.log*
+.env
+.env.*
