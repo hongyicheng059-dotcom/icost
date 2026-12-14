@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import Icon from '../icons'
-import { catsOf, pad, todayISO, useStore } from '../store'
+import { catsOf, money, pad, todayISO, useStore } from '../store'
 
 export default function RecordSheet({
   record,
@@ -42,12 +42,18 @@ export default function RecordSheet({
   const amountNum = Number(amount || 0)
   const valid = amountNum > 0
 
-  const onInput = (e) => {
-    const raw = e.target.value.replace(/[^\d.]/g, '')
-    const [wholeRaw, ...rest] = raw.split('.')
-    const whole = wholeRaw.replace(/^0+(?=\d)/, '').slice(0, 7)
-    const dec = rest.join('').slice(0, 2)
-    setAmount(rest.length ? `${whole}.${dec}` : whole)
+  const press = (key) => {
+    if (key === 'del') {
+      setAmount((a) => a.slice(0, -1))
+      return
+    }
+    if (key === '.') {
+      if (!amount.includes('.')) setAmount((a) => (a ? a + '.' : '0.'))
+      return
+    }
+    if (amount.includes('.') && amount.split('.')[1].length >= 2) return
+    if (amount.replace('.', '').length >= 9) return
+    setAmount((a) => (a === '0' ? key : a + key))
   }
 
   const save = () => {
@@ -123,18 +129,12 @@ export default function RecordSheet({
           <div className="amount-block">
             <div className="amount-row">
               <span className="amount-cur">¥</span>
-              <input
-                autoFocus
-                type="text"
-                inputMode="decimal"
-                enterKeyHint="next"
-                value={amount}
-                onChange={onInput}
-                onKeyDown={(e) => e.key === 'Enter' && save()}
-                placeholder="0.00"
-                aria-label="金额"
-                style={{ width: `${Math.max(amount.length, 4) + 0.6}ch` }}
-              />
+              <span
+                className={`amount-value ${amount ? '' : 'placeholder'}`}
+                aria-label={`金额 ${amount ? money(amountNum) : '0.00'}`}
+              >
+                {amount ? money(amountNum) : '0.00'}
+              </span>
             </div>
             <input
               className="note-input"
@@ -151,9 +151,32 @@ export default function RecordSheet({
         </div>
 
         <div className="quick-foot">
-          <button className="save-btn" disabled={!valid} onClick={save}>
-            完成
-          </button>
+          <div className="keypad">
+            <div className="keys">
+              {['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0'].map(
+                (k) => (
+                  <button
+                    key={k}
+                    className="key"
+                    onClick={() => press(k)}
+                    aria-label={k}
+                  >
+                    {k}
+                  </button>
+                ),
+              )}
+              <button
+                className="key"
+                onClick={() => press('del')}
+                aria-label="退格"
+              >
+                <Icon name="backspace" size={22} />
+              </button>
+            </div>
+            <button className="key-ok" disabled={!valid} onClick={save}>
+              完成
+            </button>
+          </div>
         </div>
       </div>
     </div>
