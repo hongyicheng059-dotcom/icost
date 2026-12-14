@@ -15,6 +15,7 @@ export default function RecordSheet({
     record?.type === 'income' ? 'income' : 'expense',
   )
   const [amount, setAmount] = useState(record ? String(record.amount) : '')
+  const [note, setNote] = useState(record?.note || '')
 
   // 让全屏面板贴合系统键盘可视区域（不超过应用外壳高度）
   useEffect(() => {
@@ -60,7 +61,7 @@ export default function RecordSheet({
       amount: Math.round(amountNum * 100) / 100,
       date: record?.date || todayISO(),
       time: record?.time || `${pad(now.getHours())}:${pad(now.getMinutes())}`,
-      note: record?.note || '',
+      note: note.trim(),
       categoryId:
         record?.type === type && record?.categoryId
           ? record.categoryId
@@ -119,19 +120,32 @@ export default function RecordSheet({
             ))}
           </div>
 
-          <div className="amount-row">
-            <span className="amount-cur">¥</span>
+          <div className="amount-block">
+            <div className="amount-row">
+              <span className="amount-cur">¥</span>
+              <input
+                autoFocus
+                type="text"
+                inputMode="decimal"
+                enterKeyHint="next"
+                value={amount}
+                onChange={onInput}
+                onKeyDown={(e) => e.key === 'Enter' && save()}
+                placeholder="0.00"
+                aria-label="金额"
+                style={{ width: `${Math.max(amount.length, 4) + 0.6}ch` }}
+              />
+            </div>
             <input
-              autoFocus
+              className="note-input"
               type="text"
-              inputMode="decimal"
-              enterKeyHint="done"
-              value={amount}
-              onChange={onInput}
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && save()}
-              placeholder="0.00"
-              aria-label="金额"
-              style={{ width: `${Math.max(amount.length, 4) + 0.6}ch` }}
+              placeholder="添加备注..."
+              maxLength={24}
+              enterKeyHint="done"
+              aria-label="备注"
             />
           </div>
         </div>
