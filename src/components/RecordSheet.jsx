@@ -136,17 +136,20 @@ export default function RecordSheet({
                 {amount ? money(amountNum) : '0.00'}
               </span>
             </div>
-            <input
-              className="note-input"
-              type="text"
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && save()}
-              placeholder="添加备注..."
-              maxLength={24}
-              enterKeyHint="done"
-              aria-label="备注"
-            />
+            <div className="note-row">
+              <span className="note-label">备注：</span>
+              <input
+                className="note-input"
+                type="text"
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && save()}
+                maxLength={24}
+                enterKeyHint="done"
+                aria-label="备注"
+                style={{ width: `${Math.max(note.length, 4)}ch` }}
+              />
+            </div>
           </div>
         </div>
 

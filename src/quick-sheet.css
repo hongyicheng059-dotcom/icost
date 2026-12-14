@@ -136,25 +136,36 @@
   opacity: 0.4;
 }
 
-.note-input {
+.note-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
   width: 100%;
+}
+
+.note-label {
+  flex: none;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink-2);
+  user-select: none;
+}
+
+.note-input {
+  max-width: calc(100% - 110px);
   padding: 0;
   border: 0;
   background: transparent;
-  text-align: center;
+  text-align: left;
   font-family: inherit;
-  font-size: 58px;
-  font-weight: 800;
+  font-size: 34px;
+  font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -2px;
   color: var(--ink);
   outline: none;
   caret-color: var(--amber);
-}
-
-.note-input::placeholder {
-  color: var(--muted);
-  opacity: 0.4;
 }
 
 .quick-foot {
