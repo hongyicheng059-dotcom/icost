@@ -1,0 +1,143 @@
+/* ============ 极简「记一笔」 ============ */
+.quick-sheet {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--vvh, 100dvh);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  animation: slideUp 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.quick-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(16px + env(safe-area-inset-top)) 18px 0;
+}
+
+.quick-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 0 24px;
+}
+
+.type-toggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 236px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.type-toggle button {
+  position: relative;
+  z-index: 2;
+  height: 50px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: color 0.22s ease;
+}
+
+.type-toggle button.on {
+  color: var(--surface);
+}
+
+.type-toggle .thumb {
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  left: 5px;
+  width: calc(50% - 5px);
+  height: 50px;
+  border-radius: 999px;
+  background: var(--ink);
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.type-toggle .thumb.right {
+  transform: translateX(100%);
+}
+
+.amount-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+}
+
+.amount-cur {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink-2);
+  transform: translateY(-3px);
+}
+
+.amount-row input {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  text-align: center;
+  font-family: inherit;
+  font-size: 58px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -2px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  caret-color: var(--amber);
+}
+
+.amount-row input::placeholder {
+  color: var(--muted);
+  opacity: 0.4;
+}
+
+.quick-foot {
+  padding: 0 24px calc(24px + env(safe-area-inset-bottom));
+}
+
+.save-btn {
+  width: 100%;
+  height: 54px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #ffd06a, var(--amber));
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 10px 24px rgba(240, 178, 58, 0.35);
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.12s ease;
+}
+
+.save-btn:active {
+  transform: scale(0.99);
+}
+
+.save-btn:disabled {
+  opacity: 0.3;
+  box-shadow: none;
+  cursor: default;
+}
