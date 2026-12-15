@@ -24,14 +24,15 @@
 .quick-body {
   flex: 1;
   min-height: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
-  padding: 24px;
+  padding: 12vh 24px 20px;
   scrollbar-width: none;
+}
+
+.quick-body.note {
+  padding-top: 6vh;
 }
 
 .quick-body::-webkit-scrollbar {
@@ -39,12 +40,10 @@
 }
 
 .quick-center {
-  flex: none;
-  margin: auto 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 40px;
+  gap: 36px;
   width: 100%;
 }
 
@@ -155,6 +154,16 @@
   opacity: 0.4;
 }
 
+.amount-display {
+  user-select: none;
+  cursor: default;
+}
+
+.amount-display.placeholder {
+  color: var(--muted);
+  opacity: 0.4;
+}
+
 .note-row {
   display: flex;
   align-items: center;
@@ -189,7 +198,33 @@
 
 .quick-foot {
   flex: none;
-  padding: 0 24px calc(22px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 16px calc(16px + env(safe-area-inset-bottom));
+}
+
+.quick-foot.amount {
+  height: 42vh;
+  min-height: 238px;
+  max-height: 360px;
+}
+
+.quick-foot .keys {
+  flex: 1;
+  min-height: 0;
+  grid-auto-rows: 1fr;
+}
+
+.quick-foot .key {
+  height: auto;
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.quick-foot .save-btn {
+  flex: none;
 }
 
 .save-btn {
