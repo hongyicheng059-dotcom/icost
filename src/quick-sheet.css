@@ -31,8 +31,13 @@
   scrollbar-width: none;
 }
 
-.quick-body.note {
-  padding-top: 6vh;
+/* 键盘弹起：取消大间距，紧凑顶部对齐 */
+.quick-sheet.keyboard-open .quick-body {
+  padding-top: 20px;
+}
+
+.quick-sheet.keyboard-open .quick-center {
+  gap: 24px;
 }
 
 .quick-body::-webkit-scrollbar {
@@ -45,6 +50,16 @@
   align-items: center;
   gap: 36px;
   width: 100%;
+  flex-shrink: 0;
+}
+
+.quick-center > *,
+.type-toggle,
+.amount-block,
+.amount-row,
+.note-row,
+.save-btn {
+  flex-shrink: 0;
 }
 
 .type-toggle {
