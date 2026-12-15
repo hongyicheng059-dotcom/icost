@@ -1,16 +1,20 @@
 /* ============ 极简「记一笔」 ============ */
 .quick-sheet {
-  top: 0;
+  position: fixed;
+  top: var(--vvt, 0px);
   left: 0;
   right: 0;
   height: var(--vvh, 100dvh);
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  overflow: hidden;
+  background: var(--bg, #f5f5f7);
+  overscroll-behavior: contain;
   animation: slideUp 0.32s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .quick-head {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -23,10 +27,25 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: safe center;
-  gap: 40px;
-  padding: 20px 24px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 24px;
+  scrollbar-width: none;
+}
+
+.quick-body::-webkit-scrollbar {
+  display: none;
+}
+
+.quick-center {
+  flex: none;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
 }
 
 .type-toggle {
@@ -169,6 +188,7 @@
 }
 
 .quick-foot {
+  flex: none;
   padding: 0 24px calc(22px + env(safe-area-inset-bottom));
 }
 
@@ -196,4 +216,18 @@
   opacity: 0.3;
   box-shadow: none;
   cursor: default;
+}
+
+/* 桌面端：与手机外壳同宽居中，保持原有卡片观感 */
+@media (min-width: 560px) {
+  .quick-sheet {
+    left: calc(50% - 234px);
+    right: auto;
+    width: 468px;
+    top: max(20px, calc((100dvh - 920px) / 2));
+    height: min(920px, calc(100dvh - 40px));
+    border-radius: 36px;
+    box-shadow: 0 30px 90px rgba(20, 20, 30, 0.24),
+      0 2px 8px rgba(20, 20, 30, 0.08);
+  }
 }

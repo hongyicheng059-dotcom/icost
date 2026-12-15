@@ -17,25 +17,28 @@ export default function RecordSheet({
   const [amount, setAmount] = useState(record ? String(record.amount) : '')
   const [note, setNote] = useState(record?.note || '')
 
-  // 键盘弹起时收缩面板，避免遮挡输入框与完成按钮
+  // 跟随可视视口收缩/上移，避免 iOS 键盘遮挡；同时锁定背景滚动
   useEffect(() => {
     const vv = window.visualViewport
-    if (!vv) return undefined
-    const appEl = document.querySelector('.app')
+    const root = document.documentElement
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
     const sync = () => {
-      const max = appEl?.clientHeight || vv.height
-      document.documentElement.style.setProperty(
-        '--vvh',
-        `${Math.min(vv.height, max)}px`,
-      )
+      if (!vv) return
+      root.style.setProperty('--vvh', `${vv.height}px`)
+      root.style.setProperty('--vvt', `${vv.offsetTop}px`)
     }
     sync()
-    vv.addEventListener('resize', sync)
-    vv.addEventListener('scroll', sync)
+    vv?.addEventListener('resize', sync)
+    vv?.addEventListener('scroll', sync)
+
     return () => {
-      vv.removeEventListener('resize', sync)
-      vv.removeEventListener('scroll', sync)
-      document.documentElement.style.removeProperty('--vvh')
+      vv?.removeEventListener('resize', sync)
+      vv?.removeEventListener('scroll', sync)
+      root.style.removeProperty('--vvh')
+      root.style.removeProperty('--vvt')
+      document.body.style.overflow = prevOverflow
     }
   }, [])
 
@@ -107,53 +110,55 @@ export default function RecordSheet({
         </header>
 
         <div className="quick-body">
-          <div className="type-toggle" role="group" aria-label="收支类型">
-            <span className={`thumb ${type === 'income' ? 'right' : ''}`} />
-            {[
-              ['expense', '支出'],
-              ['income', '收入'],
-            ].map(([key, label]) => (
-              <button
-                key={key}
-                className={type === key ? 'on' : ''}
-                onClick={() => setType(key)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-
-          <div className="amount-block">
-            <div className="amount-row">
-              <span className="amount-cur">¥</span>
-              <input
-                type="text"
-                inputMode="decimal"
-                enterKeyHint="done"
-                autoComplete="off"
-                value={amount}
-                onChange={onAmount}
-                onKeyDown={(e) => e.key === 'Enter' && save()}
-                placeholder="0.00"
-                aria-label="金额"
-                style={{ width: `${Math.max(amount.length, 4) + 0.6}ch` }}
-              />
+          <div className="quick-center">
+            <div className="type-toggle" role="group" aria-label="收支类型">
+              <span className={`thumb ${type === 'income' ? 'right' : ''}`} />
+              {[
+                ['expense', '支出'],
+                ['income', '收入'],
+              ].map(([key, label]) => (
+                <button
+                  key={key}
+                  className={type === key ? 'on' : ''}
+                  onClick={() => setType(key)}
+                >
+                  {label}
+                </button>
+              ))}
             </div>
 
-            <div className="note-row">
-              <span className="note-label">备注：</span>
-              <input
-                className="note-input"
-                type="text"
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && save()}
-                maxLength={24}
-                enterKeyHint="done"
-                autoComplete="off"
-                aria-label="备注"
-                style={{ width: `${Math.max(note.length, 4)}ch` }}
-              />
+            <div className="amount-block">
+              <div className="amount-row">
+                <span className="amount-cur">¥</span>
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  enterKeyHint="done"
+                  autoComplete="off"
+                  value={amount}
+                  onChange={onAmount}
+                  onKeyDown={(e) => e.key === 'Enter' && save()}
+                  placeholder="0.00"
+                  aria-label="金额"
+                  style={{ width: `${Math.max(amount.length, 4) + 0.6}ch` }}
+                />
+              </div>
+
+              <div className="note-row">
+                <span className="note-label">备注：</span>
+                <input
+                  className="note-input"
+                  type="text"
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && save()}
+                  maxLength={24}
+                  enterKeyHint="done"
+                  autoComplete="off"
+                  aria-label="备注"
+                  style={{ width: `${Math.max(note.length, 4)}ch` }}
+                />
+              </div>
             </div>
           </div>
         </div>
